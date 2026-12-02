@@ -50,8 +50,8 @@ export function createEntry(key: string, values: Record<string, string>): Action
 
 export function runAction(key: string, id: number, action: string): ActionResult {
   const meta = moduleMeta(key)
-  const target = domainFor(key).actionTarget(action)
-  if (!target) {
+  const domain = domainFor(key)
+  if (!domain.actionTarget(action)) {
     return { ok: false, message: `${meta.entity}没有登记「${action}」这个动作` }
   }
   const rows = listRows(key)
@@ -66,6 +66,30 @@ export function runAction(key: string, id: number, action: string): ActionResult
       return { ok: false, message: hold.message }
     }
   }
+  // 领域模块可接管动作：定位记录的确认位置、撤回记录有专属校验和附带字段。
+  const planner = domain as unknown as {
+    planAction?: (action: string, row: EntryRow, rows: EntryRow[]) => {
+      ok: boolean
+      message: string
+      updated?: EntryRow
+      updatedRows?: EntryRow[]
+    }
+  }
+  if (typeof planner.planAction === 'function') {
+    const outcome = planner.planAction(action, rows[index], rows)
+    if (!outcome.ok || (!outcome.updated && !outcome.updatedRows)) {
+      return { ok: false, message: outcome.message || '动作未通过业务校验' }
+    }
+    if (outcome.updatedRows) {
+      saveRows(key, outcome.updatedRows)
+    } else {
+      const next = rows.map((item, current) => (current === index ? (outcome.updated as EntryRow) : item))
+      saveRows(key, next)
+    }
+    const status = outcome.updated?.status ?? outcome.updatedRows?.[index]?.status ?? ''
+    return { ok: true, message: outcome.message || `${meta.entity}已${action}，当前状态「${status}」` }
+  }
+  const target = domain.actionTarget(action) as string
   const lastStatus = meta.statuses[meta.statuses.length - 1]
   const updated: EntryRow = {
     ...rows[index],

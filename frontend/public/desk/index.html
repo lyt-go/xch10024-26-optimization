@@ -24,8 +24,16 @@
 </section>
 <section>
   <div class="controls">
+    <h2>定位读数</h2>
+    <button id="export-fixes" class="secondary" type="button">导出定位读数</button>
+  </div>
+  <p><small>同一观察的多笔读数按发起时间归组；只有已保存、带实测坐标且精度不超过 30 米的读数才能确认位置。</small></p>
+  <div id="fix-items"></div>
+</section>
+<section>
+  <div class="controls">
     <h2>本机日志</h2>
-    <button id="export" class="secondary">导出日志</button>
+    <button id="export" class="secondary" type="button">导出日志</button>
   </div>
   <div id="items"></div>
 </section>

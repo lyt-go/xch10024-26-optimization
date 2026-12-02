@@ -1,10 +1,12 @@
 const prefix = `field-notebook:${self.registration.scope}:`;
-const cacheName = prefix + "0c98cae471f05f4d";
+const cacheName = prefix + "1d47b2e93a0c6e81";
 const assets = [
   "./index.html",
   "./desk.css",
   "./main.js",
   "./client.js",
+  "./location.js",
+  "./storage.js",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",

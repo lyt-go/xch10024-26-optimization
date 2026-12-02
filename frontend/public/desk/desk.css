@@ -134,6 +134,48 @@ details {
 summary {
   cursor: pointer;
 }
+small.warn {
+  color: #a22b28;
+  font-weight: 600;
+}
+.receipt {
+  display: block;
+  color: var(--accent);
+  font-weight: 600;
+}
+.fix-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  display: grid;
+  gap: 6px;
+}
+.badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--muted);
+}
+.badge.status-待受理 {
+  background: #2f6f9f;
+}
+.badge.status-已确认 {
+  background: var(--accent);
+}
+.badge.status-留痕 {
+  background: #a86a1d;
+}
+.badge.status-已撤回 {
+  background: #a22b28;
+}
+.fix-card button {
+  justify-self: start;
+  min-height: 38px;
+  padding: 6px 12px;
+}
 @media (max-width: 520px) {
   header a {
     float: none;
